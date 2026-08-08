@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+    <div class="home-layout">
+        <!-- Sidebar -->
+        <aside class="home-sidebar">
+            <div class="home-logo">
+                <h2>📝 Task Manager</h2>
+            </div>
+            <ul class="home-nav">
+                <li class="home-nav-item active">Dashboard</li>
+                <li class="home-nav-item">All Tasks</li>
+                <li class="home-nav-item">Completed</li>
+                <li class="home-nav-item">Pending</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="home-main">
+            <!-- Header -->
+            <header class="home-header">
+                <div>
+                    <h1 class="home-page-title">Task Manager</h1>
+                    <p class="home-page-subtitle">Organize your tasks and get things done</p>
+                </div>
+                <div class="home-user-section">
+                    <button id="home-theme-toggle" class="home-theme-btn">🌙 Dark Mode</button>
+                    <button id="home-logout-btn" class="home-theme-btn" style="color: #d32f2f; border-color: #d32f2f;">🚪 Logout</button>
+                    <span id="home-user-name">Hello, User</span>
+                </div>
+            </header>
+
+            <!-- Add Task Section -->
+            <section class="home-add-section">
+                <form id="home-task-form" class="home-task-form">
+                    <input type="text" id="home-task-input" placeholder="What do you need to do?" required>
+                    <select id="home-task-priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <input type="date" id="home-task-date" required>
+                    <button type="submit" class="home-add-btn">+ Add Task</button>
+                </form>
+            </section>
+
+            <!-- Counters -->
+            <section class="home-counters">
+                <div class="home-card"><h3 id="count-total">0</h3><p>Total Tasks</p></div>
+                <div class="home-card home-card-green"><h3 id="count-completed">0</h3><p>Completed</p></div>
+                <div class="home-card home-card-yellow"><h3 id="count-pending">0</h3><p>Pending</p></div>
+                <div class="home-card home-card-red"><h3 id="count-high">0</h3><p>Important</p></div>
+            </section>
+
+            <!-- Search & Filters -->
+            <section class="home-controls">
+                <input type="text" id="home-search" placeholder="🔍 Search tasks...">
+                <div class="home-filters">
+                    <button class="home-filter-btn active" data-filter="all">All</button>
+                    <button class="home-filter-btn" data-filter="completed">Completed</button>
+                    <button class="home-filter-btn" data-filter="pending">Pending</button>
+                </div>
+            </section>
+
+            <!-- Task List -->
+            <section class="home-task-list-container">
+                <ul id="home-task-list">
+                    <!-- Tasks will be injected here via JS -->
+                </ul>
+                <div id="home-empty-state" class="home-empty-state">No Tasks Found</div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
